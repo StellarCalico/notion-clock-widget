@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notion Clock Widget</title>
+
+  <style>
+    :root {
+      --bg-1: #11182b;
+      --bg-2: #1a2438;
+      --text: #e8f1ff;
+      --muted: #aeb9ca;
+      --line: rgba(155, 92, 255, 0.85);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background: transparent;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      padding: 0;
+    }
+
+    .widget {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.035), transparent 26%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      position: relative;
+    }
+
+    .widget::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(110, 231, 255, 0.45), var(--line));
+    }
+
+    #day {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    #date {
+      font-size: clamp(1rem, 3.2vw, 1.9rem);
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: capitalize;
+      margin-bottom: 34px;
+    }
+
+    #time {
+      font-size: clamp(4.8rem, 17vw, 11rem);
+      line-height: 0.95;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      color: var(--text);
+      text-shadow: 0 0 36px rgba(232, 241, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <main class="widget" aria-label="Widget de reloj para Notion">
+    <section id="day">CARGANDO...</section>
+    <section id="date">Cargando fecha...</section>
+    <section id="time">00:00:00</section>
+  </main>
+
+  <script>
+    const LOCALE = "es-EC";
+
+    function titleCaseDate(text) {
+      return text.replace(/\b\p{L}/gu, char => char.toUpperCase());
+    }
+
+    function updateTimeAndDate() {
+      const now = new Date();
+
+      const weekday = now.toLocaleDateString(LOCALE, {
+        weekday: "long",
+      });
+
+      const date = now.toLocaleDateString(LOCALE, {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+
+      const time = now.toLocaleTimeString(LOCALE, {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      });
+
+      document.getElementById("day").textContent = weekday.toUpperCase();
+      document.getElementById("date").textContent = titleCaseDate(date);
+      document.getElementById("time").textContent = time;
+    }
+
+    updateTimeAndDate();
+    setInterval(updateTimeAndDate, 1000);
+  </script>
+</body>
+</html>
